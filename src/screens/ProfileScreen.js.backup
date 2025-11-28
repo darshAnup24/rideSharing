@@ -1,0 +1,411 @@
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert } from 'react-native';
+
+const ProfileScreen = ({ navigation }) => {
+  // Sample user data
+  const userData = {
+    name: 'Team Dev',
+    email: 'teamdev@gmail.com',
+    phone: '+1 234 567 8900',
+    rating: 4.8,
+    totalRatings: 156,
+    ridesGiven: 87,
+    ridesTaken: 142,
+    verified: true,
+    community: 'Tech Professionals',
+    memberSince: 'Jan 2024',
+  };
+
+  const handleEditProfile = () => {
+    navigation.navigate('EditProfile');
+  };
+
+  const handleVerifyID = () => {
+    navigation.navigate('VerificationStatus');
+  };
+
+  const handleLogout = () => {
+    Alert.alert(
+      'Logout',
+      'Are you sure you want to logout?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Logout',
+          style: 'destructive',
+          onPress: () => navigation.replace('Login'),
+        },
+      ]
+    );
+  };
+
+  return (
+    <ScrollView style={styles.container}>
+      {/* Header Section */}
+      <View style={styles.header}>
+        <View style={styles.avatarContainer}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>{userData.name.charAt(0)}</Text>
+          </View>
+          {userData.verified && (
+            <View style={styles.verifiedBadge}>
+              <Text style={styles.verifiedIcon}>✓</Text>
+            </View>
+          )}
+        </View>
+
+        <Text style={styles.name}>{userData.name}</Text>
+        <Text style={styles.email}>{userData.email}</Text>
+
+        {/* Rating */}
+        <View style={styles.ratingContainer}>
+          <Text style={styles.ratingStars}>⭐ {userData.rating}</Text>
+          <Text style={styles.ratingCount}>({userData.totalRatings} ratings)</Text>
+        </View>
+
+        {/* Badges */}
+        <View style={styles.badgesContainer}>
+          {userData.verified && (
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>✓ Verified</Text>
+            </View>
+          )}
+          <View style={styles.badge}>
+            <Text style={styles.badgeText}>🏢 {userData.community}</Text>
+          </View>
+        </View>
+      </View>
+
+      {/* Stats Section */}
+      <View style={styles.statsCard}>
+        <Text style={styles.sectionTitle}>Your Stats</Text>
+        
+        <View style={styles.statsRow}>
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{userData.ridesGiven}</Text>
+            <Text style={styles.statLabel}>Rides Given</Text>
+          </View>
+          
+          <View style={styles.statDivider} />
+          
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{userData.ridesTaken}</Text>
+            <Text style={styles.statLabel}>Rides Taken</Text>
+          </View>
+          
+          <View style={styles.statDivider} />
+          
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{userData.rating}</Text>
+            <Text style={styles.statLabel}>Rating</Text>
+          </View>
+        </View>
+      </View>
+
+      {/* Account Info */}
+      <View style={styles.infoCard}>
+        <Text style={styles.sectionTitle}>Account Information</Text>
+        
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>Phone</Text>
+          <Text style={styles.infoValue}>{userData.phone}</Text>
+        </View>
+        
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>Community</Text>
+          <Text style={styles.infoValue}>{userData.community}</Text>
+        </View>
+        
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>Member Since</Text>
+          <Text style={styles.infoValue}>{userData.memberSince}</Text>
+        </View>
+      </View>
+
+      {/* Action Buttons */}
+      <View style={styles.actionsContainer}>
+        <TouchableOpacity style={styles.primaryButton} onPress={handleEditProfile}>
+          <Text style={styles.primaryButtonText}>✏️ Edit Profile</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.secondaryButton} onPress={handleVerifyID}>
+          <Text style={styles.secondaryButtonText}>🆔 Verify ID</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+          <Text style={styles.logoutButtonText}>🚪 Logout</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Quick Links */}
+      <View style={styles.quickLinksCard}>
+        <TouchableOpacity 
+          style={styles.quickLink}
+          onPress={() => navigation.navigate('Settings')}
+        >
+          <Text style={styles.quickLinkText}>⚙️ Settings</Text>
+          <Text style={styles.quickLinkArrow}>›</Text>
+        </TouchableOpacity>
+
+        <View style={styles.quickLinkDivider} />
+
+        <TouchableOpacity 
+          style={styles.quickLink}
+          onPress={() => navigation.navigate('Help')}
+        >
+          <Text style={styles.quickLinkText}>❓ Help & Support</Text>
+          <Text style={styles.quickLinkArrow}>›</Text>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F7FA',
+  },
+  header: {
+    backgroundColor: '#1E6BE8',
+    paddingTop: 30,
+    paddingBottom: 30,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+  },
+  avatarContainer: {
+    position: 'relative',
+    marginBottom: 16,
+  },
+  avatar: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 4,
+    borderColor: '#E3F2FD',
+  },
+  avatarText: {
+    fontSize: 40,
+    fontWeight: 'bold',
+    color: '#1E6BE8',
+  },
+  verifiedBadge: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#4CAF50',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 3,
+    borderColor: '#1E6BE8',
+  },
+  verifiedIcon: {
+    fontSize: 16,
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+  },
+  name: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 6,
+  },
+  email: {
+    fontSize: 14,
+    color: '#E3F2FD',
+    marginBottom: 12,
+  },
+  ratingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  ratingStars: {
+    fontSize: 16,
+    color: '#FFA726',
+    fontWeight: 'bold',
+    marginRight: 6,
+  },
+  ratingCount: {
+    fontSize: 13,
+    color: '#E3F2FD',
+  },
+  badgesContainer: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  badge: {
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 6,
+    paddingHorizontal: 14,
+    borderRadius: 16,
+  },
+  badgeText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#1E6BE8',
+  },
+  statsCard: {
+    backgroundColor: '#FFFFFF',
+    marginHorizontal: 20,
+    marginTop: -20,
+    borderRadius: 16,
+    padding: 20,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
+    marginBottom: 16,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#333333',
+    marginBottom: 16,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+  },
+  statItem: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  statValue: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#1E6BE8',
+    marginBottom: 6,
+  },
+  statLabel: {
+    fontSize: 13,
+    color: '#666666',
+    textAlign: 'center',
+  },
+  statDivider: {
+    width: 1,
+    backgroundColor: '#E0E0E0',
+  },
+  infoCard: {
+    backgroundColor: '#FFFFFF',
+    marginHorizontal: 20,
+    borderRadius: 16,
+    padding: 20,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
+    marginBottom: 16,
+  },
+  infoRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0F0F0',
+  },
+  infoLabel: {
+    fontSize: 15,
+    color: '#666666',
+  },
+  infoValue: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#333333',
+  },
+  actionsContainer: {
+    paddingHorizontal: 20,
+    marginBottom: 16,
+  },
+  primaryButton: {
+    backgroundColor: '#1E6BE8',
+    height: 52,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 12,
+    shadowColor: '#1E6BE8',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 5,
+  },
+  primaryButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  secondaryButton: {
+    backgroundColor: '#FFFFFF',
+    height: 52,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: '#1E6BE8',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  secondaryButtonText: {
+    color: '#1E6BE8',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  logoutButton: {
+    backgroundColor: '#FFFFFF',
+    height: 52,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: '#FF5252',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  logoutButtonText: {
+    color: '#FF5252',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  quickLinksCard: {
+    backgroundColor: '#FFFFFF',
+    marginHorizontal: 20,
+    borderRadius: 16,
+    marginBottom: 30,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  quickLink: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 16,
+  },
+  quickLinkText: {
+    fontSize: 15,
+    color: '#333333',
+    fontWeight: '500',
+  },
+  quickLinkArrow: {
+    fontSize: 24,
+    color: '#999999',
+  },
+  quickLinkDivider: {
+    height: 1,
+    backgroundColor: '#F0F0F0',
+    marginHorizontal: 16,
+  },
+});
+
+export default ProfileScreen;

@@ -1,0 +1,298 @@
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
+import { Feather } from '@expo/vector-icons';
+
+const MyRidesScreen = ({ navigation }) => {
+
+  const upcomingRides = [
+    {
+      id: 1,
+      date: 'Today',
+      time: '09:00 AM',
+      from: 'MG Road Metro Station',
+      to: 'Whitefield Tech Park',
+      driverName: 'Rajesh Kumar',
+      price: '₹150',
+      vehicle: 'Honda City',
+    },
+    {
+      id: 2,
+      date: 'Tomorrow',
+      time: '08:30 AM',
+      from: 'Indiranagar',
+      to: 'Koramangala',
+      driverName: 'Priya Sharma',
+      price: '₹80',
+      vehicle: 'Maruti Swift',
+    },
+  ];
+
+  const pastRides = [
+    {
+      id: 3,
+      date: 'Nov 26',
+      time: '05:30 PM',
+      from: 'Electronic City',
+      to: 'HSR Layout',
+      driverName: 'Amit Patel',
+      price: '₹120',
+      vehicle: 'Hyundai i20',
+    },
+    {
+      id: 4,
+      date: 'Nov 25',
+      time: '09:15 AM',
+      from: 'Whitefield',
+      to: 'MG Road',
+      driverName: 'Neha Reddy',
+      price: '₹140',
+      vehicle: 'Toyota Etios',
+    },
+    {
+      id: 5,
+      date: 'Nov 24',
+      time: '06:00 PM',
+      from: 'Koramangala',
+      to: 'Indiranagar',
+      driverName: 'Suresh Iyer',
+      price: '₹75',
+      vehicle: 'Maruti Baleno',
+    },
+  ];
+
+  const rides = activeTab === 'upcoming' ? upcomingRides : completedRides;
+
+  return (
+    <View style={styles.container}>
+      {/* Tab Header */}
+      <View style={styles.tabContainer}>
+        <TouchableOpacity
+          style={[styles.tab, activeTab === 'upcoming' && styles.tabActive]}
+          onPress={() => setActiveTab('upcoming')}
+        >
+          <Text style={[styles.tabText, activeTab === 'upcoming' && styles.tabTextActive]}>
+            Upcoming
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.tab, activeTab === 'completed' && styles.tabActive]}
+          onPress={() => setActiveTab('completed')}
+        >
+          <Text style={[styles.tabText, activeTab === 'completed' && styles.tabTextActive]}>
+            Completed
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Tab Indicator */}
+      <View style={styles.tabIndicatorContainer}>
+        <View
+          style={[
+            styles.tabIndicator,
+            activeTab === 'completed' && styles.tabIndicatorRight,
+          ]}
+        />
+      </View>
+
+      {/* Rides List */}
+      <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
+        {rides.length > 0 ? (
+          rides.map((ride) => (
+            <RideCard
+              key={ride.id}
+              ride={ride}
+              onPress={() => navigation.navigate('RideDetails', { ride })}
+            />
+          ))
+        ) : (
+          <View style={styles.emptyState}>
+            <Text style={styles.emptyIcon}>📭</Text>
+            <Text style={styles.emptyText}>No {activeTab} rides</Text>
+            <Text style={styles.emptySubtext}>
+              {activeTab === 'upcoming'
+                ? 'Book a ride to get started'
+                : 'Your completed rides will appear here'}
+            </Text>
+          </View>
+        )}
+      </ScrollView>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F7FA',
+  },
+  tabContainer: {
+    flexDirection: 'row',
+    backgroundColor: '#FFFFFF',
+    paddingTop: 8,
+  },
+  tab: {
+    flex: 1,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  tabActive: {
+    // Active state handled by indicator
+  },
+  tabText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#999999',
+  },
+  tabTextActive: {
+    color: '#1E6BE8',
+    fontWeight: 'bold',
+  },
+  tabIndicatorContainer: {
+    backgroundColor: '#FFFFFF',
+    height: 3,
+    flexDirection: 'row',
+  },
+  tabIndicator: {
+    flex: 1,
+    height: 3,
+    backgroundColor: '#1E6BE8',
+    borderRadius: 2,
+  },
+  tabIndicatorRight: {
+    marginLeft: '50%',
+  },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    padding: 20,
+  },
+  rideCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 12,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  rideHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  rideDate: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#333333',
+  },
+  statusBadge: {
+    backgroundColor: '#E8F5E9',
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+  },
+  statusCompleted: {
+    backgroundColor: '#E3F2FD',
+  },
+  statusText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#4CAF50',
+  },
+  rideRoute: {
+    marginBottom: 12,
+  },
+  routePoint: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 4,
+  },
+  startDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: '#1E6BE8',
+    marginRight: 12,
+  },
+  endDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: '#FF5252',
+    marginRight: 12,
+  },
+  routeLine: {
+    width: 2,
+    height: 20,
+    backgroundColor: '#E0E0E0',
+    marginLeft: 4,
+    marginVertical: 2,
+  },
+  routeText: {
+    fontSize: 15,
+    color: '#333333',
+  },
+  rideFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#F0F0F0',
+  },
+  driverInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  driverAvatar: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#1E6BE8',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 8,
+  },
+  driverInitial: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+  driverName: {
+    fontSize: 14,
+    color: '#666666',
+  },
+  ridePrice: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#1E6BE8',
+  },
+  emptyState: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 60,
+  },
+  emptyIcon: {
+    fontSize: 64,
+    marginBottom: 16,
+  },
+  emptyText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#666666',
+    marginBottom: 8,
+  },
+  emptySubtext: {
+    fontSize: 14,
+    color: '#999999',
+    textAlign: 'center',
+    paddingHorizontal: 40,
+  },
+});
+
+export default MyRidesScreen;
